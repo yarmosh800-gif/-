@@ -386,23 +386,23 @@ body.wow-editing .wow-content-table td{min-height:42px}
 .reels-test-inline-date:focus-visible{outline:2px solid #9e204b}
 </style><style id="ideas-done-column-style">.ideas-board{grid-template-columns:repeat(4,minmax(0,1fr))}.ideas-dot.done{background:#329a71}@media(max-width:1100px){.ideas-board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.ideas-board{grid-template-columns:1fr}}</style><style id="carousels-style">
 .carousels-list{display:flex;flex-direction:column;gap:12px;margin:12px 0}
-.carousel-card{position:relative;background:#fff;border:1px solid #e8e2eb;border-radius:14px;padding:15px 17px}.carousel-entry{display:block;margin:0;padding:0;border:0;background:transparent}
-.carousel-entry summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:3px 160px 3px 0;min-height:31px;font-weight:750;color:#362c3a}
-.carousel-entry summary::-webkit-details-marker{display:none}
+.carousel-card{background:#fff;border:1px solid #e8e2eb;border-radius:14px;padding:15px 17px}
+.carousel-card-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px;min-height:36px;width:100%}
+.carousel-expand{flex:1;min-width:0;display:flex;align-items:center;gap:12px;border:0;background:transparent;padding:3px 0;font:inherit;font-weight:750;color:#362c3a;text-align:left;cursor:pointer}
+.carousel-expand-title{overflow-wrap:anywhere}
 .carousel-number{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 6px;border-radius:8px;background:#f3eaf4;color:#79567e;font-size:13px;font-weight:750}
-.carousel-review{position:absolute;right:17px;top:15px;display:flex;align-items:center;gap:6px;z-index:1}
+.carousel-review{position:static!important;display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;gap:6px;flex-shrink:0}
 .carousel-review button{font:inherit;font-size:17px;line-height:1;width:32px;height:32px;padding:0;border:1px solid #e5dfeb;border-radius:8px;background:#fff;cursor:pointer;opacity:.65}
 .carousel-review button[aria-pressed="true"]{background:#f2e7f2;border-color:#bd98c3;opacity:1;box-shadow:0 0 0 1px #bd98c3}
 .carousel-review button:hover{opacity:1;border-color:#ad86b5}
-.carousel-entry-content{display:block;margin-top:12px;border-top:1px solid #eee8f0;padding-top:2px}
-.carousel-entry:not([open]) .carousel-entry-content{display:none}
+.carousel-entry-content{margin-top:12px;border-top:1px solid #eee8f0;padding-top:2px}
+.carousel-entry-content[hidden]{display:none!important}
 .carousel-controls{display:flex;align-items:center;gap:10px;margin:12px 0 9px;flex-wrap:wrap}
 .carousel-controls button{border:1px solid #ded5e2;border-radius:8px;background:#faf7fa;padding:9px 13px;color:#5a3b5f;cursor:pointer;font:inherit}
-.carousel-controls button:hover{background:#f0e5f0}
 .carousel-text{display:block;width:100%;min-height:320px;resize:vertical;white-space:pre-wrap;line-height:1.55;border:1px solid #ded5e2;border-radius:10px;padding:14px;font:inherit;background:#fcfbfc;color:#29232a}
 .carousel-save-indicator{font-size:12px;color:#817386}
 #carousels-sync:empty{display:none}
-@media(max-width:680px){.carousel-entry summary{padding-right:118px;font-size:13px}.carousel-review button{width:26px;height:28px;font-size:15px}.carousel-review{gap:3px;right:10px}}
+@media(max-width:680px){.carousel-card-header{gap:7px}.carousel-expand{font-size:13px;gap:7px}.carousel-review{gap:3px}.carousel-review button{width:26px;height:28px;font-size:15px}}
 </style></head><body><main class="shell"><h1 class="brand-title"><span class="brand-clapper" aria-hidden="true"><svg viewBox="0 0 56 60" fill="none" width="46" height="48" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><rect x="9" y="21" width="38" height="31" rx="5"/><path d="M9 21L6 11Q5 7 10 6L43 2Q47 2 48 7L50 16Z"/><path d="M17 6l8 12M32 4l8 13M14 30h30"/><path d="M26 35l10 6-10 6z" fill="currentColor" stroke="none"/></svg></span>КОНТЕНТ-БАНК</h1><div class="wow-page-editor" id="wow-page-editor"><button type="button" class="wow-page-edit-start" id="wow-page-edit-start" aria-pressed="false">✎ Редактировать</button><button type="button" class="wow-page-edit-save" id="wow-page-edit-save" hidden>Сохранить</button><button type="button" class="wow-page-edit-cancel" id="wow-page-edit-cancel" hidden>Отменить</button><span id="wow-page-edit-status" role="status" aria-live="polite"></span></div><div class="panel"><div class="workspace"><div aria-label="Разделы контент-банка" class="sidebar" role="navigation">
 
 <div class="sidebar-heading">РАЗДЕЛЫ</div>
@@ -1043,12 +1043,10 @@ async function load(){
  list.replaceChildren();
  for(const [index,entry] of rows.entries()){
  const card=document.createElement('div');card.className='carousel-card';
- const details=document.createElement('details');details.className='carousel-entry';card.append(details);
- const summary=document.createElement('summary');
+ const header=document.createElement('div');header.className='carousel-card-header';card.append(header);
+ const toggle=document.createElement('button');toggle.type='button';toggle.className='carousel-expand';toggle.setAttribute('aria-expanded','false');
  const number=document.createElement('span');number.className='carousel-number';number.textContent=String(index+1);
- const title=document.createElement('span');title.textContent=entry.title;summary.append(number,title);
- // summary must be an immediate child of details for native expand/collapse
- details.append(summary);
+ const title=document.createElement('span');title.className='carousel-expand-title';title.textContent=entry.title;toggle.append(number,title);header.append(toggle);
  const reviews=document.createElement('div');reviews.className='carousel-review';
  let current=options.findIndex(x=>x.status===entry.status&&x.outcome===entry.outcome);
  function updateReview(){reviews.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)))}
@@ -1059,14 +1057,14 @@ async function load(){
  });
  updateReview();
  // place controls beside collapsed title without making them toggle the disclosure
- card.append(reviews);
- const content=document.createElement('div');content.className='carousel-entry-content';
+ header.append(reviews);
+ const content=document.createElement('div');content.className='carousel-entry-content';content.hidden=true;toggle.onclick=()=>{content.hidden=!content.hidden;toggle.setAttribute('aria-expanded',String(!content.hidden))};
  const controls=document.createElement('div');controls.className='carousel-controls';
  const copy=document.createElement('button');copy.type='button';copy.textContent='⧉ Скопировать всё';controls.append(copy);
  const hint=document.createElement('span');hint.className='carousel-save-indicator';hint.textContent='Сохраняется автоматически';controls.append(hint);
  content.append(controls);
  const textarea=document.createElement('textarea');textarea.className='carousel-text';textarea.value=entry.description||'';textarea.setAttribute('aria-label','Полный текст слайдов');content.append(textarea);
- details.append(content);
+ card.append(content);
  // Keep one write in flight, then send the newest text. Prevent lost edits.
  let timer=null,queued=Promise.resolve(),version=0;
  function save(){
