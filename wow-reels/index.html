@@ -385,26 +385,24 @@ body.wow-editing .wow-content-table td{min-height:42px}
 .reels-test-inline-date{max-width:100%;width:142px;min-width:0;border:1px solid #efd7e3;background:#fff7fa;border-radius:8px;color:#592b42;font:inherit;font-size:11px;padding:7px 5px;cursor:pointer;box-sizing:border-box}
 .reels-test-inline-date:focus-visible{outline:2px solid #9e204b}
 </style><style id="ideas-done-column-style">.ideas-board{grid-template-columns:repeat(4,minmax(0,1fr))}.ideas-dot.done{background:#329a71}@media(max-width:1100px){.ideas-board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.ideas-board{grid-template-columns:1fr}}</style><style id="carousels-style">
-.carousels-list{display:grid;gap:12px;margin:12px 0}
-.carousel-entry{background:#fff;border:1px solid #e8e2eb;border-radius:14px;padding:15px 17px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 12px}
-.carousel-entry-content{grid-column:1/-1}
-.carousel-entry:not([open]) .carousel-entry-content{display:none}
-.carousel-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.carousel-entry summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;flex:1;min-width:210px;font-weight:750;color:#362c3a}
+.carousels-list{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.carousel-entry{display:block;position:relative;background:#fff;border:1px solid #e8e2eb;border-radius:14px;padding:15px 17px}
+.carousel-entry summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:3px 160px 3px 0;min-height:31px;font-weight:750;color:#362c3a}
 .carousel-entry summary::-webkit-details-marker{display:none}
-.carousel-entry summary:before{content:"＋";font-size:21px;color:#8b648e;flex:none}
-.carousel-entry[open] summary:before{content:"−"}
-.carousel-review{display:flex;align-items:center;justify-content:flex-end;gap:5px;flex-wrap:wrap}
-.carousel-review button{font:inherit;font-size:11px;padding:6px 9px;border:1px solid #e5dfeb;border-radius:7px;background:#fff;color:#74677b;cursor:pointer;white-space:nowrap}
-.carousel-review button[aria-pressed="true"]{background:#f2e7f2;color:#683d68;border-color:#cdaed0;font-weight:750}
-.carousel-review button:hover{border-color:#ad86b5}
-.carousel-controls{display:flex;align-items:center;gap:10px;margin:12px 0 9px}
+.carousel-number{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 6px;border-radius:8px;background:#f3eaf4;color:#79567e;font-size:13px;font-weight:750}
+.carousel-review{position:absolute;right:17px;top:15px;display:flex;align-items:center;gap:6px;z-index:1}
+.carousel-review button{font:inherit;font-size:17px;line-height:1;width:32px;height:32px;padding:0;border:1px solid #e5dfeb;border-radius:8px;background:#fff;cursor:pointer;opacity:.65}
+.carousel-review button[aria-pressed="true"]{background:#f2e7f2;border-color:#bd98c3;opacity:1;box-shadow:0 0 0 1px #bd98c3}
+.carousel-review button:hover{opacity:1;border-color:#ad86b5}
+.carousel-entry-content{display:block;margin-top:12px;border-top:1px solid #eee8f0;padding-top:2px}
+.carousel-entry:not([open]) .carousel-entry-content{display:none}
+.carousel-controls{display:flex;align-items:center;gap:10px;margin:12px 0 9px;flex-wrap:wrap}
 .carousel-controls button{border:1px solid #ded5e2;border-radius:8px;background:#faf7fa;padding:9px 13px;color:#5a3b5f;cursor:pointer;font:inherit}
 .carousel-controls button:hover{background:#f0e5f0}
-.carousel-text{width:100%;min-height:320px;resize:vertical;white-space:pre-wrap;line-height:1.55;border:1px solid #ded5e2;border-radius:10px;padding:14px;font:inherit;background:#fcfbfc;color:#29232a}
+.carousel-text{display:block;width:100%;min-height:320px;resize:vertical;white-space:pre-wrap;line-height:1.55;border:1px solid #ded5e2;border-radius:10px;padding:14px;font:inherit;background:#fcfbfc;color:#29232a}
 .carousel-save-indicator{font-size:12px;color:#817386}
 #carousels-sync:empty{display:none}
-@media(max-width:680px){.carousel-entry{grid-template-columns:1fr}.carousel-review{justify-content:flex-start}}
+@media(max-width:680px){.carousel-entry summary{padding-right:118px;font-size:13px}.carousel-review button{width:26px;height:28px;font-size:15px}.carousel-review{gap:3px;right:10px}}
 </style></head><body><main class="shell"><h1 class="brand-title"><span class="brand-clapper" aria-hidden="true"><svg viewBox="0 0 56 60" fill="none" width="46" height="48" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"><rect x="9" y="21" width="38" height="31" rx="5"/><path d="M9 21L6 11Q5 7 10 6L43 2Q47 2 48 7L50 16Z"/><path d="M17 6l8 12M32 4l8 13M14 30h30"/><path d="M26 35l10 6-10 6z" fill="currentColor" stroke="none"/></svg></span>КОНТЕНТ-БАНК</h1><div class="wow-page-editor" id="wow-page-editor"><button type="button" class="wow-page-edit-start" id="wow-page-edit-start" aria-pressed="false">✎ Редактировать</button><button type="button" class="wow-page-edit-save" id="wow-page-edit-save" hidden>Сохранить</button><button type="button" class="wow-page-edit-cancel" id="wow-page-edit-cancel" hidden>Отменить</button><span id="wow-page-edit-status" role="status" aria-live="polite"></span></div><div class="panel"><div class="workspace"><div aria-label="Разделы контент-банка" class="sidebar" role="navigation">
 
 <div class="sidebar-heading">РАЗДЕЛЫ</div>
@@ -1030,7 +1028,7 @@ const API='https://mkwupwbpgfdvaciowgel.supabase.co/rest/v1/wow_ideas';
 const KEY='sb_publishable_OfuG19Samqr0tCsQmIr9eA_QBVwa98X';
 const headers={apikey:KEY,'Content-Type':'application/json'};
 const list=document.getElementById('carousels-list'),status=document.getElementById('carousels-sync');
-const options=[{label:'В работу',status:'doing',outcome:'pending'},{label:'Подумаю',status:'later',outcome:'pending'},{label:'Не нравится',status:'new',outcome:'failure'}];
+const options=[{label:'✅',title:'В работу',status:'doing',outcome:'pending'},{label:'🤔',title:'Подумаю',status:'later',outcome:'pending'},{label:'👎',title:'Не нравится',status:'new',outcome:'failure'}];
 async function request(method,path,body){
  const opts={method,headers:{...headers}};
  if(body!==undefined){opts.body=JSON.stringify(body);opts.headers.Prefer='return=minimal'}
@@ -1043,17 +1041,18 @@ async function load(){
  try{
  const rows=await request('GET','?select=id,title,description,status,outcome,sort_order&id=like.carousel-*&order=sort_order.asc');
  list.replaceChildren();
- for(const entry of rows){
+ for(const [index,entry] of rows.entries()){
  const details=document.createElement('details');details.className='carousel-entry';
- const top=document.createElement('div');top.className='carousel-top';
- const summary=document.createElement('summary');summary.textContent=entry.title;
+ const summary=document.createElement('summary');
+ const number=document.createElement('span');number.className='carousel-number';number.textContent=String(index+1);
+ const title=document.createElement('span');title.textContent=entry.title;summary.append(number,title);
  // summary must be an immediate child of details for native expand/collapse
  details.append(summary);
  const reviews=document.createElement('div');reviews.className='carousel-review';
  let current=options.findIndex(x=>x.status===entry.status&&x.outcome===entry.outcome);
  function updateReview(){reviews.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)))}
  options.forEach((option,i)=>{
- const b=document.createElement('button');b.type='button';b.textContent=option.label;
+ const b=document.createElement('button');b.type='button';b.textContent=option.label;b.title=option.title;b.setAttribute('aria-label',option.title);
  b.onclick=async()=>{const previous=current;current=i;updateReview();try{await patch(entry.id,{status:option.status,outcome:option.outcome})}catch(e){current=previous;updateReview();status.textContent='Не удалось сохранить статус'}};
  reviews.append(b);
  });
