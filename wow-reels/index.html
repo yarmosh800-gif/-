@@ -386,7 +386,7 @@ body.wow-editing .wow-content-table td{min-height:42px}
 .reels-test-inline-date:focus-visible{outline:2px solid #9e204b}
 </style><style id="ideas-done-column-style">.ideas-board{grid-template-columns:repeat(4,minmax(0,1fr))}.ideas-dot.done{background:#329a71}@media(max-width:1100px){.ideas-board{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:580px){.ideas-board{grid-template-columns:1fr}}</style><style id="carousels-style">
 .carousels-list{display:flex;flex-direction:column;gap:12px;margin:12px 0}
-.carousel-entry{display:block;position:relative;background:#fff;border:1px solid #e8e2eb;border-radius:14px;padding:15px 17px}
+.carousel-card{position:relative;background:#fff;border:1px solid #e8e2eb;border-radius:14px;padding:15px 17px}.carousel-entry{display:block;margin:0;padding:0;border:0;background:transparent}
 .carousel-entry summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:3px 160px 3px 0;min-height:31px;font-weight:750;color:#362c3a}
 .carousel-entry summary::-webkit-details-marker{display:none}
 .carousel-number{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:27px;height:27px;padding:0 6px;border-radius:8px;background:#f3eaf4;color:#79567e;font-size:13px;font-weight:750}
@@ -1031,10 +1031,10 @@ const list=document.getElementById('carousels-list'),status=document.getElementB
 const options=[{label:'✅',title:'В работу',status:'doing',outcome:'pending'},{label:'🤔',title:'Подумаю',status:'later',outcome:'pending'},{label:'👎',title:'Не нравится',status:'new',outcome:'failure'}];
 async function request(method,path,body){
  const opts={method,headers:{...headers}};
- if(body!==undefined){opts.body=JSON.stringify(body);opts.headers.Prefer='return=minimal'}
+ if(body!==undefined){opts.body=JSON.stringify(body);opts.headers.Prefer='return=representation'}
  const response=await fetch(API+path,opts);
  if(!response.ok)throw Error('HTTP '+response.status);
- return method==='GET'?response.json():null;
+ const result=await response.json();if(method==='PATCH'&&(!Array.isArray(result)||result.length!==1))throw Error('Запись не обновлена');return result;
 }
 function patch(id,data){return request('PATCH','?id=eq.'+encodeURIComponent(id),{...data,updated_at:new Date().toISOString()})}
 async function load(){
@@ -1042,7 +1042,8 @@ async function load(){
  const rows=await request('GET','?select=id,title,description,status,outcome,sort_order&id=like.carousel-*&order=sort_order.asc');
  list.replaceChildren();
  for(const [index,entry] of rows.entries()){
- const details=document.createElement('details');details.className='carousel-entry';
+ const card=document.createElement('div');card.className='carousel-card';
+ const details=document.createElement('details');details.className='carousel-entry';card.append(details);
  const summary=document.createElement('summary');
  const number=document.createElement('span');number.className='carousel-number';number.textContent=String(index+1);
  const title=document.createElement('span');title.textContent=entry.title;summary.append(number,title);
@@ -1053,12 +1054,12 @@ async function load(){
  function updateReview(){reviews.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)))}
  options.forEach((option,i)=>{
  const b=document.createElement('button');b.type='button';b.textContent=option.label;b.title=option.title;b.setAttribute('aria-label',option.title);
- b.onclick=async()=>{const previous=current;current=i;updateReview();try{await patch(entry.id,{status:option.status,outcome:option.outcome})}catch(e){current=previous;updateReview();status.textContent='Не удалось сохранить статус'}};
+ b.onclick=async()=>{const previous=current;reviews.querySelectorAll('button').forEach(x=>x.disabled=true);try{await patch(entry.id,{status:option.status,outcome:option.outcome});current=i;updateReview();status.textContent=''}catch(e){current=previous;updateReview();status.textContent='Не удалось сохранить статус: '+e.message}finally{reviews.querySelectorAll('button').forEach(x=>x.disabled=false)}};
  reviews.append(b);
  });
  updateReview();
  // place controls beside collapsed title without making them toggle the disclosure
- details.append(reviews);
+ card.append(reviews);
  const content=document.createElement('div');content.className='carousel-entry-content';
  const controls=document.createElement('div');controls.className='carousel-controls';
  const copy=document.createElement('button');copy.type='button';copy.textContent='⧉ Скопировать всё';controls.append(copy);
@@ -1081,7 +1082,7 @@ async function load(){
  catch(e){textarea.focus();textarea.select();document.execCommand('copy');copy.textContent='✓ Скопировано'}
  setTimeout(()=>copy.textContent='⧉ Скопировать всё',1700);
  };
- list.append(details);
+ list.append(card);
  }
  status.textContent='';
  }catch(e){status.textContent='Не удалось загрузить карусели'}
